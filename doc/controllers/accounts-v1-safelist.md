@@ -1,0 +1,139 @@
+# Accounts V1 Safelist
+
+```java
+AccountsV1SafelistApi accountsV1SafelistApi = client.getAccountsV1SafelistApi();
+```
+
+## Class Name
+
+`AccountsV1SafelistApi`
+
+## Methods
+
+* [Create Safelist](../../doc/controllers/accounts-v1-safelist.md#create-safelist)
+* [Fetch Safelist](../../doc/controllers/accounts-v1-safelist.md#fetch-safelist)
+* [Delete Safelist](../../doc/controllers/accounts-v1-safelist.md#delete-safelist)
+
+
+# Create Safelist
+
+Add a new phone number or phone number 1k prefix to SafeList.
+
+```java
+CompletableFuture<ApiResponse<Safelist>> createSafelistAsync(
+    final String phoneNumber)
+```
+
+## Parameters
+
+| Parameter | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `phoneNumber` | `String` | Form, Required | The phone number or phone number 1k prefix to be added in SafeList. Phone numbers must be in [E.164 format](https://www.twilio.com/docs/glossary/what-e164). |
+
+## Response Type
+
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `getResult()` getter of this instance returns the response data which is of type [`Safelist`](../../doc/models/safelist.md).
+
+## Example Usage
+
+```java
+String phoneNumber = "+18001234567";
+
+accountsV1SafelistApi.createSafelistAsync(phoneNumber).thenAccept(result -> {
+    // TODO success callback handler
+    System.out.println(result);
+}).exceptionally(exception -> {
+    // TODO failure callback handler
+    exception.printStackTrace();
+    return null;
+});
+```
+
+## Example Response *(as JSON)*
+
+```json
+{
+  "sid": "GNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "phone_number": "+18001234567"
+}
+```
+
+
+# Fetch Safelist
+
+Check if a phone number or phone number 1k prefix exists in SafeList.
+
+```java
+CompletableFuture<ApiResponse<Safelist>> fetchSafelistAsync(
+    final String phoneNumber)
+```
+
+## Parameters
+
+| Parameter | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `phoneNumber` | `String` | Query, Optional | The phone number or phone number 1k prefix to be fetched from SafeList. Phone numbers must be in [E.164 format](https://www.twilio.com/docs/glossary/what-e164). |
+
+## Response Type
+
+This method returns an [`ApiResponse`](../../doc/api-response.md) instance. The `getResult()` getter of this instance returns the response data which is of type [`Safelist`](../../doc/models/safelist.md).
+
+## Example Usage
+
+```java
+String phoneNumber = "+18001234567";
+
+accountsV1SafelistApi.fetchSafelistAsync(phoneNumber).thenAccept(result -> {
+    // TODO success callback handler
+    System.out.println(result);
+}).exceptionally(exception -> {
+    // TODO failure callback handler
+    exception.printStackTrace();
+    return null;
+});
+```
+
+## Example Response *(as JSON)*
+
+```json
+{
+  "sid": "GNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "phone_number": "+18001234567"
+}
+```
+
+
+# Delete Safelist
+
+Remove a phone number or phone number 1k prefix from SafeList.
+
+```java
+CompletableFuture<ApiResponse<Void>> deleteSafelistAsync(
+    final String phoneNumber)
+```
+
+## Parameters
+
+| Parameter | Type | Tags | Description |
+|  --- | --- | --- | --- |
+| `phoneNumber` | `String` | Query, Optional | The phone number or phone number 1k prefix to be removed from SafeList. Phone numbers must be in [E.164 format](https://www.twilio.com/docs/glossary/what-e164). |
+
+## Response Type
+
+`void`
+
+## Example Usage
+
+```java
+String phoneNumber = "+18001234567";
+
+accountsV1SafelistApi.deleteSafelistAsync(phoneNumber).thenAccept(result -> {
+    // TODO success callback handler
+    System.out.println(result);
+}).exceptionally(exception -> {
+    // TODO failure callback handler
+    exception.printStackTrace();
+    return null;
+});
+```
+

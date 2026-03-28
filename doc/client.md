@@ -107,6 +107,7 @@ The gateway for the SDK. This class acts as a factory for the Apis and also hold
 | `getVerifyV2ServiceApi()` | Provides access to VerifyV2Service controller. | `VerifyV2ServiceApi` |
 | `getVerifyV2VerificationApi()` | Provides access to VerifyV2Verification controller. | `VerifyV2VerificationApi` |
 | `getVerifyV2VerificationCheckApi()` | Provides access to VerifyV2VerificationCheck controller. | `VerifyV2VerificationCheckApi` |
+| `getSmsApi()` | Provides access to Sms controller. | `SmsApi` |
 
 ### Methods
 

@@ -27,7 +27,9 @@ public enum Server {
 
     DEFAULT4,
 
-    DEFAULT5;
+    DEFAULT5,
+
+    DEFAULT6;
 
 
     private static TreeMap<String, Server> valueMap = new TreeMap<>();
@@ -40,6 +42,7 @@ public enum Server {
         DEFAULT3.value = "default3";
         DEFAULT4.value = "default4";
         DEFAULT5.value = "default5";
+        DEFAULT6.value = "default6";
 
         valueMap.put("default", ENUM_DEFAULT);
         valueMap.put("default1", DEFAULT1);
@@ -47,6 +50,7 @@ public enum Server {
         valueMap.put("default3", DEFAULT3);
         valueMap.put("default4", DEFAULT4);
         valueMap.put("default5", DEFAULT5);
+        valueMap.put("default6", DEFAULT6);
     }
 
     /**

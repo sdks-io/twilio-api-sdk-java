@@ -35,6 +35,7 @@ import com.twilio.accounts.apis.NotifyV1BindingApi;
 import com.twilio.accounts.apis.NotifyV1CredentialApi;
 import com.twilio.accounts.apis.NotifyV1NotificationApi;
 import com.twilio.accounts.apis.NotifyV1ServiceApi;
+import com.twilio.accounts.apis.SmsApi;
 import com.twilio.accounts.apis.TaskrouterV1ActivityApi;
 import com.twilio.accounts.apis.TaskrouterV1EventApi;
 import com.twilio.accounts.apis.TaskrouterV1TaskApi;
@@ -150,10 +151,11 @@ public final class TwilioApIsClient implements Configuration {
     private VerifyV2ServiceApi verifyV2Service;
     private VerifyV2VerificationApi verifyV2Verification;
     private VerifyV2VerificationCheckApi verifyV2VerificationCheck;
+    private SmsApi sms;
 
     private static final CompatibilityFactory compatibilityFactory = new CompatibilityFactoryImpl();
 
-    private static String userAgent = "Java-SDK/1.0.0 (OS: {os-info}, Engine: {engine}/{engine-version})";
+    private static String userAgent = "Java-SDK/1.0.1 (OS: {os-info}, Engine: {engine}/{engine-version})";
 
     /**
      * Current API environment.
@@ -288,6 +290,7 @@ public final class TwilioApIsClient implements Configuration {
         verifyV2Service = new VerifyV2ServiceApi(globalConfig);
         verifyV2Verification = new VerifyV2VerificationApi(globalConfig);
         verifyV2VerificationCheck = new VerifyV2VerificationCheckApi(globalConfig);
+        sms = new SmsApi(globalConfig);
     }
 
     /**
@@ -762,6 +765,14 @@ public final class TwilioApIsClient implements Configuration {
     }
 
     /**
+     * Get the instance of SmsApi.
+     * @return sms
+     */
+    public SmsApi getSmsApi() {
+        return sms;
+    }
+
+    /**
      * Current API environment.
      * @return environment
      */
@@ -877,6 +888,9 @@ public final class TwilioApIsClient implements Configuration {
             }
             if (server.equals(Server.DEFAULT5)) {
                 return "https://verify.twilio.com";
+            }
+            if (server.equals(Server.DEFAULT6)) {
+                return "https://api.twilio.com";
             }
         }
         return "https://accounts.twilio.com";
